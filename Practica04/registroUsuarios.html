@@ -99,29 +99,173 @@
                 <div class="social-grid">
                   <div class="social-row"><label class="check-label"><input type="checkbox" id="socialNetworks1"> Facebook</label><input type="url" id="urlFacebook" name="urlFacebook" placeholder="https://facebook.com/usuario" disabled><p class="field-error" id="error-urlFacebook" hidden></p></div>
                   <div class="social-row"><label class="check-label"><input type="checkbox" id="socialNetworks2"> LinkedIn</label><input type="url" id="urlLinkedIn" name="urlLinkedIn" placeholder="https://linkedin.com/in/usuario" disabled><p class="field-error" id="error-urlLinkedIn" hidden></p></div>
-                  <div class="social-row social-row-file"><label class="check-label"><input type="checkbox" id="socialNetworks3"> WhatsApp</label><input type="file" id="whatsAppQR" name="whatsAppQR" accept="image/png,image/jpeg,image/webp" disabled><p class="field-error" id="error-whatsAppQR" hidden></p></div>
+                  <div class="social-row social-row-file"><label class="check-label"><input type="checkbox" id="socialNetworks3"> WhatsApp</label>
+                    <input type="file" id="whatsAppQR" name="whatsAppQR" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" disabled><p class="field-error" id="error-whatsAppQR" hidden></p></div>
                 </div>
                 <aside class="qr-card"><div class="qr-heading"><span class="material-symbols-outlined">qr_code_2</span><div><h5>Vista previa del QR</h5><p>La imagen solo se muestra localmente.</p></div></div><div class="qr-preview"><div id="qrEmpty" class="qr-empty"><span class="material-symbols-outlined">add_photo_alternate</span><span>Sin archivo seleccionado</span></div><img id="qrImage" alt="Vista previa del código QR" hidden><p id="qrError" class="field-error" hidden></p></div><p class="qr-file" id="qrFileName">No se ha seleccionado ningún archivo.</p><button type="button" id="qrRemove" class="btn btn-light btn-small" hidden>Quitar imagen</button></aside>
               </div>
             </section>
 
-            <section class="wizard-panel" data-step="3" hidden>
-              <div class="panel-heading panel-head"><div><span class="panel-number">03 / CREDENCIALES</span><h4>Datos de acceso</h4><p>Define el usuario y la contraseña para ingresar al sistema.</p></div><span class="material-symbols-outlined panel-symbol">key</span></div>
-              <div class="form-grid">
-                <div class="field field-wide"><label for="usuario">Nombre de usuario <b>*</b></label><input id="usuario" name="usuario" type="text" placeholder="ariadnees" minlength="4" required autocomplete="username"><small class="field-hint">Utiliza al menos 4 caracteres.</small><p class="field-error" id="error-usuario" hidden></p></div>
-                <div class="field"><label for="contrasena">Contraseña <b>*</b></label><input id="contrasena" name="contrasena" type="password" placeholder="********" required autocomplete="new-password"><p class="field-error" id="error-contrasena" hidden></p><ul class="pass-rules" id="reglasContrasena"><li data-regla="longitud">Al menos 8 caracteres</li><li data-regla="mayuscula">Una letra mayúscula</li><li data-regla="numero">Un número</li><li data-regla="especial">Un signo especial</li></ul></div>
-                <div class="field"><label for="confirmarContrasena">Confirmar contraseña <b>*</b></label><input id="confirmarContrasena" name="confirmarContrasena" type="password" placeholder="Repite la contraseña" required autocomplete="new-password"><p class="field-error" id="error-confirmarContrasena" hidden></p></div>
-              </div>
-            </section>
+            
+<section class="wizard-panel" data-step="3" hidden>
+    <div class="panel-heading panel-head">
+        <div>
+            <span class="panel-number">03 / CREDENCIALES</span>
+            <h4>Datos de acceso</h4>
+            <p>Define el usuario y la contraseña para ingresar al sistema.</p>
+        </div>
+        <span class="material-symbols-outlined panel-symbol">key</span>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field field-wide">
+            <label for="usuario">Nombre de usuario <b>*</b></label>
+            <input id="usuario" name="usuario" type="text"
+                   placeholder="ariadnees" minlength="4"
+                   required autocomplete="username">
+            <small class="field-hint">Utiliza al menos 4 caracteres.</small>
+            <p class="field-error" id="error-usuario" hidden></p>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="field">
+            <label for="contrasena">Contraseña <b>*</b></label>
+
+            <div class="password-wrap">
+                <input id="contrasena" name="contrasena"
+                       type="password" placeholder="********"
+                       required autocomplete="new-password">
+
+                <button type="button" class="toggle-password"
+                        data-target="contrasena"
+                        aria-label="Mostrar contraseña">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+
+            <p class="field-error" id="error-contrasena" hidden></p>
+
+            <ul class="pass-rules" id="reglasContrasena">
+                <li data-regla="longitud">Al menos 8 caracteres</li>
+                <li data-regla="mayuscula">Una letra mayúscula</li>
+                <li data-regla="numero">Un número</li>
+                <li data-regla="especial">Un signo especial</li>
+            </ul>
+        </div>
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+        <div class="field">
+            <label for="confirmarContrasena">
+                Confirmar contraseña <b>*</b>
+            </label>
+
+            <div class="password-wrap">
+                <input id="confirmarContrasena"
+                       name="confirmarContrasena"
+                       type="password"
+                       placeholder="Repite la contraseña"
+                       required autocomplete="new-password">
+
+                <button type="button" class="toggle-password"
+                        data-target="confirmarContrasena"
+                        aria-label="Mostrar contraseña">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+
+            <p class="field-error"
+               id="error-confirmarContrasena" hidden></p>
+        </div>
+
+    </div>
+</section>
+
 
             <section class="wizard-panel" data-step="4" hidden>
               <div class="panel-heading panel-head"><div><span class="panel-number">04 / DOMICILIO</span><h4>Datos de ubicación</h4><p>Agrega una dirección para completar el registro.</p></div><span class="material-symbols-outlined panel-symbol">location_on</span></div>
               <div class="form-grid">
-                <div class="field field-wide"><label for="direccion">Dirección</label><input id="direccion" name="direccion" type="text" placeholder="Alberto jimenez, 19, centro" autocomplete="street-address"><p class="field-error" id="error-direccion" hidden></p></div>
-                <div class="field"><label for="pais">País</label><input id="pais" name="pais" type="text" list="listaPaises" placeholder="México" autocomplete="country-name"><p class="field-error" id="error-pais" hidden></p></div>
+                <div class="field field-wide">
+                  <label for="direccion">Dirección</label><input id="direccion" name="direccion" type="text" placeholder="Alberto jimenez, 19, centro" autocomplete="street-address">
+                  <p class="field-error" id="error-direccion" hidden></p></div>
+                <div class="field"><label for="pais">País</label><input id="pais" name="pais" type="text" list="listaPaises" placeholder="México" autocomplete="country-name">
+                  <p class="field-error" id="error-pais" hidden></p></div>
                 <div class="field"><label for="estado">Estado</label><input id="estado" name="estado" type="text" list="listaEstados" placeholder="Puebla"><p class="field-error" id="error-estado" hidden></p></div>
                 <div class="field"><label for="ciudad">Ciudad o municipio</label><input id="ciudad" name="ciudad" type="text" list="listaCiudades" placeholder="Xicotepec"><p class="field-error" id="error-ciudad" hidden></p></div>
                 <div class="field"><label for="codigoPostal">Código postal</label><input id="codigoPostal" name="codigoPostal" type="text" list="listaCP" placeholder="73080" maxlength="5" inputmode="numeric" autocomplete="postal-code"><p class="field-error" id="error-codigoPostal" hidden></p></div>
+
+<!-- DATOS DE FACTURACIÓN -->
+<div class="field field-wide billing-section">
+
+    <label class="billing-toggle" for="requiereFactura">
+        <input type="checkbox" id="requiereFactura">
+        <span>
+            <strong>¿Necesitas factura?</strong>
+            <small>Activa esta opción para agregar tus datos fiscales.</small>
+        </span>
+    </label>
+
+    <div id="billingFields" class="billing-fields" hidden>
+
+        <div class="billing-heading">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <div>
+                <h5>Datos de facturación</h5>
+                <p>Información fiscal del usuario.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="rfc">RFC *</label>
+                <input type="text" id="rfc" name="rfc"
+                       maxlength="13" placeholder="RFC">
+                <p class="field-error" id="error-rfc" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="razonSocial">Nombre o razón social *</label>
+                <input type="text" id="razonSocial"
+                       name="razonSocial" placeholder="Nombre fiscal">
+                <p class="field-error" id="error-razonSocial" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="regimenFiscal">Régimen fiscal *</label>
+                <select id="regimenFiscal" name="regimenFiscal">
+                    <option value="">Selecciona una opción</option>
+                    <option value="601">601 - General de Ley Personas Morales</option>
+                    <option value="605">605 - Sueldos y Salarios</option>
+                    <option value="612">612 - Actividades Empresariales</option>
+                    <option value="616">616 - Sin obligaciones fiscales</option>
+                </select>
+                <p class="field-error" id="error-regimenFiscal" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="codigoPostalFiscal">Código postal fiscal *</label>
+                <input type="text" id="codigoPostalFiscal"
+                       name="codigoPostalFiscal" maxlength="5"
+                       inputmode="numeric" placeholder="Código postal">
+                <p class="field-error" id="error-codigoPostalFiscal" hidden></p>
+            </div>
+
+            <div class="field field-wide">
+                <label for="usoCFDI">Uso del CFDI *</label>
+                <select id="usoCFDI" name="usoCFDI">
+                    <option value="">Selecciona una opción</option>
+                    <option value="G01">G01 - Adquisición de mercancías</option>
+                    <option value="G03">G03 - Gastos en general</option>
+                    <option value="S01">S01 - Sin efectos fiscales</option>
+                </select>
+                <p class="field-error" id="error-usoCFDI" hidden></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
                 <div class="field field-wide terms-field"><label class="terms-label"><input type="checkbox" id="terminos" name="terminos" required data-mensaje="Debes aceptar los términos y condiciones."><span>Acepto los términos y condiciones de uso de MecaGest. <b>*</b></span></label><p class="field-error" id="error-terminos" hidden></p></div>
               </div>
             </section>
@@ -137,5 +281,6 @@
   </div>
   <script src="js/domicilios.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/facturacion.js"></script>
 </body>
 </html>

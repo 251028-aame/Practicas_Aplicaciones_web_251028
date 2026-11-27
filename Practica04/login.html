@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaGest | Iniciar sesión</title>
+
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="icon" type="image/png" href="assets/image/automa.png">
+
+    <!-- Iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-logo">
+                <img src="assets/image/Logo_Sistema.jpeg" alt="Logo de MecaGest"
+                     onerror="this.style.display='none'">
+            </div>
+
+            <div class="login-heading">
+                <span class="login-tag">SISTEMA DE GESTIÓN AUTOMOTRIZ</span>
+                <h1>Bienvenido a MecaGest</h1>
+                <p>Ingresa tus credenciales para acceder al sistema.</p>
+            </div>
+
+            <!-- FORMULARIO -->
+            <form id="loginForm" novalidate>
+
+                <div class="login-field">
+                    <label for="loginUsuario">Nombre de usuario</label>
+
+                    <div class="login-input-wrapper">
+                        <span class="material-symbols-outlined">person</span>
+                        <input type="text" id="loginUsuario"
+                               placeholder="Ingresa tu usuario"
+                               autocomplete="username">
+                    </div>
+
+                    <small class="login-error" id="errorUsuario"></small>
+                </div>
+
+                <div class="login-field">
+                    <label for="loginPassword">Contraseña</label>
+
+                    <div class="login-input-wrapper">
+                        <span class="material-symbols-outlined">lock</span>
+
+                        <input type="password" id="loginPassword"
+                               placeholder="Ingresa tu contraseña"
+                               autocomplete="current-password">
+
+                        <button type="button" class="login-eye"
+                                id="toggleLoginPassword"
+                                aria-label="Mostrar contraseña">
+                            <span class="material-symbols-outlined">
+                                visibility
+                            </span>
+                        </button>
+                    </div>
+
+                    <small class="login-error" id="errorPassword"></small>
+                </div>
+
+                <!-- MENSAJE GENERAL -->
+                <div id="loginMessage" class="login-message"
+                     role="alert" aria-live="polite" hidden>
+                </div>
+
+                <div class="login-actions">
+                    <button type="submit" class="login-button">
+                        Iniciar sesión
+                    </button>
+
+                    <button type="button" id="clearLogin"
+                            class="login-clear">
+                        Limpiar
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- PANTALLA DE ÉXITO -->
+            <section id="successScreen" class="login-result success-result"
+                     hidden aria-live="polite">
+
+                <span class="material-symbols-outlined result-icon">
+                    check_circle
+                </span>
+
+                <h2>¡Inicio de sesión exitoso!</h2>
+                <p id="welcomeMessage"></p>
+
+                <button type="button" id="backLogin"
+                        class="login-button">
+                    Volver al inicio
+                </button>
+            </section>
+
+            <div class="login-footer">
+                <p>MecaGest · Sistema de gestión de servicios automotrices</p>
+                <span>251028</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

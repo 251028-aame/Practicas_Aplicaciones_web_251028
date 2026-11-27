@@ -1,4 +1,3 @@
-
 (function () {
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -90,6 +89,28 @@
             });
         }
 
+            // Mostrar y ocultar contraseñas
+        document.querySelectorAll('.toggle-password').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+        const input = document.getElementById(button.dataset.target);
+        const icon = button.querySelector('.material-symbols-outlined');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = 'visibility_off';
+            button.setAttribute('aria-label', 'Ocultar contraseña');
+        } else {
+            input.type = 'password';
+            icon.textContent = 'visibility';
+            button.setAttribute('aria-label', 'Mostrar contraseña');
+        }
+
+    });
+
+});
+
         // Obtener mensaje de validación
         function getMessage(el) {
             if (el.type === 'checkbox') {
@@ -104,13 +125,30 @@
                 return el.required ? 'Este campo es obligatorio.' : '';
             }
 
-            if (
-                el.id === 'fechaNacimiento' &&
-                new Date(`${value}T00:00:00`) >
-                new Date(new Date().setHours(0, 0, 0, 0))
-            ) {
-                return 'La fecha no puede ser futura.';
-            }
+           if (el.id === 'fechaNacimiento') {
+    const [year, month, day] = value.split('-').map(Number);
+
+    const birth = new Date(year, month - 1, day);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (birth > today) {
+        return 'La fecha de nacimiento no puede ser futura.';
+    }
+
+    let age = today.getFullYear() - year;
+
+    if (
+        today.getMonth() < month - 1 ||
+        (today.getMonth() === month - 1 && today.getDate() < day)
+    ) {
+        age--;
+    }
+
+    if (age < 18) {
+        return 'Debes tener al menos 18 años para continuar.';
+    }
+}
 
             if (el.id === 'telefono' && !/^\d{7,15}$/.test(value)) {
                 return 'Ingresa entre 7 y 15 dígitos, sin espacios ni símbolos.';
@@ -383,30 +421,39 @@
             $('qrError').textContent = '';
         }
 
-        $('whatsAppQR').addEventListener('change', () => {
-            const file = $('whatsAppQR').files[0];
+       
+$('whatsAppQR').addEventListener('change', () => {
+    const file = $('whatsAppQR').files[0];
 
-            clearQR();
+    clearQR();
 
-            if (!file) return;
+    if (!file) return;
 
-            if (!file.type.startsWith('image/')) {
-                $('qrError').textContent = 'Selecciona un archivo de imagen.';
-                $('qrError').hidden = false;
-                return;
-            }
+    const allowedTypes = [
+        'image/png',
+        'image/jpeg',
+        'image/webp'
+    ];
 
-            qrUrl = URL.createObjectURL(file);
+    if (!allowedTypes.includes(file.type)) {
+        $('whatsAppQR').value = '';
+        $('qrError').textContent =
+            'Formato no permitido. Selecciona PNG, JPG o WEBP.';
+        $('qrError').hidden = false;
+        return;
+    }
 
-            $('qrImage').src = qrUrl;
-            $('qrImage').hidden = false;
+    qrUrl = URL.createObjectURL(file);
 
-            $('qrEmpty').hidden = true;
-            $('qrFileName').textContent = file.name;
-            $('qrRemove').hidden = false;
+    $('qrImage').src = qrUrl;
+    $('qrImage').hidden = false;
 
-            $('socialNetworks3').checked = true;
-        });
+    $('qrEmpty').hidden = true;
+    $('qrFileName').textContent = file.name;
+    $('qrRemove').hidden = false;
+
+    $('socialNetworks3').checked = true;
+});
 
         $('qrRemove').addEventListener('click', clearQR);
 
@@ -563,3 +610,25 @@
 
     });
 })();
+
+// ==========================================
+// FACTURACIÓN
+// ==========================================
+
+const checkboxFactura = document.getElementById('requiereFactura');
+const datosFactura = document.getElementById('billingFields');
+
+if (checkboxFactura && datosFactura) {
+
+    checkboxFactura.addEventListener('change', function () {
+
+        if (this.checked) {
+            datosFactura.hidden = false;
+        } else {
+            datosFactura.hidden = true;
+        }
+
+    });
+
+}
+
